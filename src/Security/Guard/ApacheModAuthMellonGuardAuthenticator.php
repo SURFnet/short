@@ -58,9 +58,11 @@ final class ApacheModAuthMellonGuardAuthenticator extends AbstractGuardAuthentic
 
     public function getCredentials(Request $request): mixed
     {
+        $groups = $this->fetchGroups($request);
         return [
             'username' => $request->server->get('REDIRECT_REMOTE_USER'),
-            'admin' => $this->checkIsAdmin($request),
+            'admin' => $this->checkIsAdmin($groups),
+            'groups' => $groups,
         ];
     }
 
@@ -68,7 +70,7 @@ final class ApacheModAuthMellonGuardAuthenticator extends AbstractGuardAuthentic
     {
         $username = $credentials['username'];
         $hasAdminCredentials = $credentials['admin'];
-
+        $userGroups = $credentials['groups'];
         if (null === $username) {
             return null;
         }
@@ -131,21 +133,26 @@ final class ApacheModAuthMellonGuardAuthenticator extends AbstractGuardAuthentic
         return false;
     }
 
-    private function checkIsAdmin(Request $request): bool
+    private function checkIsAdmin(array $groups): bool
     {
+        return in_array($this->modAuthMellonRoleValue, $groups, true);
+    }
+
+    private function fetchGroups(Request $request): array
+    {
+        $groups = [];
         $idx = 0;
         while(1) {
             $attribute = sprintf('REDIRECT_MELLON_%s_%d', $this->modAuthMellonRoleAttribute, $idx);
 
             if (!$request->server->has($attribute)) {
-                return false;
+                break;
             }
-
-            if ($request->server->get($attribute) === $this->modAuthMellonRoleValue) {
-                return true;
-            }
+            $groups[] = $request->server->get($attribute);
 
             $idx++;
         }
+
+        return $groups;
     }
 }
