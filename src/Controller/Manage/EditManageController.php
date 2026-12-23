@@ -37,6 +37,7 @@ final class EditManageController extends AbstractController
         }
 
         $shortUrl = ShortUrlModel::fromShortUrl($instance);
+        $usergroups = $request->getSession()->get('usergroups');
         $form = $this->createForm(ShortUrlType::class, $shortUrl);
         $form->handleRequest($request);
 
@@ -56,6 +57,7 @@ final class EditManageController extends AbstractController
 
         return $this->render('manage/edit.html.twig', [
             'short_url' => $instance,
+            'usergroups' => $usergroups,
             'form' => $form->createView()
         ]);
     }

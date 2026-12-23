@@ -2,6 +2,10 @@
 <xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
   <file source-language="en" target-language="es" datatype="plaintext" original="file.ext">
     <body>
+      <trans-unit id="value.none">
+        <source>value.none</source>
+        <target>No</target>
+      </trans-unit>
       <trans-unit id="error.wrong_url">
         <source>error.wrong_url</source>
         <target>¡Ups! La URL no es correcta, posiblemente contenga una errata o falta el http:// o https:// al principio de la URL.</target>

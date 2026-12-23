@@ -59,6 +59,7 @@ final class ApacheModAuthMellonGuardAuthenticator extends AbstractGuardAuthentic
     public function getCredentials(Request $request): mixed
     {
         $groups = $this->fetchGroups($request);
+        $request->getSession()->set('usergroups', $groups);
         return [
             'username' => $request->server->get('REDIRECT_REMOTE_USER'),
             'admin' => $this->checkIsAdmin($groups),

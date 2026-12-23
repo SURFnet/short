@@ -26,10 +26,12 @@ final class ShowManageController extends AbstractController
         }
 
         $shortUrl = ShortUrlModel::fromShortUrl($instance);
+        $usergroups = $request->getSession()->get('usergroups');
         $form = $this->createForm(ShortUrlType::class, $shortUrl);
 
         return $this->render('manage/show.html.twig', [
             'short_url' => $instance,
+            'usergroups' => $usergroups,
             'form' => $form->createView(),
         ]);
     }

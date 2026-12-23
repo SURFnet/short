@@ -28,6 +28,20 @@
                         {{ form_widget(form.label) }}
                         {{ form_errors(form.label) }}
                     </div>
+                {% if usergroups | length > 0 %}
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text form-icon"><i class="fa fa-share-alt SURForanje"></i></span>
+                        </div>
+                        <select name="usergroups" class="form-control">
+                        <option value="">{{ 'value.none' | trans }}</option>
+                        {% for group in usergroups %}
+                            <option value="{{ group }}">{{ group | split(':') | last }}</option>
+                        {% endfor %}
+                        </select>
+                    </div>
+                 {% endif %}
+
                 </div>
                 <hr class="mb-3">
                 <button class="btn btn-primary btn-lg btn-block SCknop" type="submit">{{ 'action.modify' | trans }}</button>

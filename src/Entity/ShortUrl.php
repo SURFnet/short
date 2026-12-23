@@ -62,6 +62,14 @@ class ShortUrl
     private $owner;
 
     /**
+     * @var string
+     *
+     * @ORM\Column(name="groupowner", type="text", length=255)
+     * @Assert\Regex("/^urn:/")
+     */
+    private $groupowner;
+
+    /**
      * @var \DateTime
      *
      * @ORM\Column(name="created", type="datetime"))
@@ -191,6 +199,18 @@ class ShortUrl
     public function setLabel(string $label = null): self
     {
         $this->label = $label;
+
+        return $this;
+    }
+
+    public function getGroupowner(): ?string
+    {
+        return $this->groupowner;
+    }
+
+    public function setGroupowner(string $groupowner = null): self
+    {
+        $this->groupowner = $groupowner;
 
         return $this;
     }

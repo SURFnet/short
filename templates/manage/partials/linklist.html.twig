@@ -9,6 +9,9 @@
         {% if is_admin is defined %}<th width="60px" scope="col">{{ 'title.owner'|trans }}</th>{% endif %}
         <th scope="col">{{ 'title.original_link'|trans }}</th>
         <th scope="col">{{ 'title.label'|trans }}</th>
+    {% if usergroups | length > 0 %}
+        <th scope="col">{{ 'title.group'|trans }}</th>
+    {% endif %}
     </tr>
     </thead>
     <tbody data-test="links">
@@ -52,6 +55,9 @@
             {% endif %}
             <td class="text-truncate telang"><a href="{{ url.longUrl }}" target="_blank"><i class="fa fa-external-link-alt SURForanje" aria-label="{{ 'tooltip.visit_long_url' | trans({'%longurl%': url.longUrl}) }}"></i></a> {{ url.longUrl }}</td>
             <td class="text-truncate telang" title="{{ url.label }}">{{ url.label }}</td>
+        {% if usergroups | length > 0 %}
+            <td class="text-truncate telang" title="{{ url.groupowner }}">{{ url.groupowner | split(':') | last }}</td>
+        {% endif %}
         </tr>
     {% endfor %}
     </tbody>

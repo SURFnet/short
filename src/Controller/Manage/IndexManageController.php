@@ -44,6 +44,7 @@ final class IndexManageController extends AbstractController
     {
         /** @var User $user */
         $user = $this->getUser();
+        $usergroups = $request->getSession()->get('usergroups');
 
         $shortUrl = new ShortUrlModel();
 
@@ -69,6 +70,7 @@ final class IndexManageController extends AbstractController
             'manage/index.html.twig',
             [
                 'form' => $form->createView(),
+                'usergroups' => $usergroups,
                 'pagination' => $pagination,
             ]
         );
